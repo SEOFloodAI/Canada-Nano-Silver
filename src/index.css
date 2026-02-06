@@ -1,0 +1,223 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 180 100% 95%;
+    --card: 220 22% 10%;
+    --card-foreground: 180 100% 95%;
+    --popover: 220 22% 10%;
+    --popover-foreground: 180 100% 95%;
+    --primary: 175 90% 45%;
+    --primary-foreground: 220 30% 5%;
+    --secondary: 200 60% 18%;
+    --secondary-foreground: 180 100% 95%;
+    --muted: 220 18% 16%;
+    --muted-foreground: 180 25% 65%;
+    --accent: 150 70% 50%;
+    --accent-foreground: 220 30% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 175 40% 22%;
+    --input: 220 18% 16%;
+    --ring: 175 90% 45%;
+    --radius: 0.5rem;
+    --sidebar-background: 220 22% 10%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 175 90% 45%;
+    --sidebar-primary-foreground: 220 30% 5%;
+    --sidebar-accent: 200 60% 18%;
+    --sidebar-accent-foreground: 180 100% 95%;
+    --sidebar-border: 175 40% 22%;
+    --sidebar-ring: 175 90% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .holographic-border {
+    @apply relative;
+    box-shadow:
+      0 0 10px hsl(var(--primary) / 0.3),
+      0 0 20px hsl(var(--primary) / 0.2),
+      0 0 30px hsl(var(--primary) / 0.1),
+      inset 0 0 20px hsl(var(--primary) / 0.05);
+  }
+
+  .holographic-glow {
+    text-shadow:
+      0 0 5px hsl(var(--primary) / 0.8),
+      0 0 10px hsl(var(--primary) / 0.6),
+      0 0 20px hsl(var(--primary) / 0.4);
+  }
+
+  .holographic-card {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      145deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--card) / 0.9) 50%,
+      hsl(var(--secondary) / 0.3) 100%
+    );
+    border: 1px solid hsl(var(--primary) / 0.3);
+    box-shadow:
+      0 0 15px hsl(var(--primary) / 0.1),
+      0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .holographic-card::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.05) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl;
+    background: hsl(var(--card) / 0.7);
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  .neon-text {
+    text-shadow:
+      0 0 5px hsl(var(--primary)),
+      0 0 10px hsl(var(--primary)),
+      0 0 20px hsl(var(--primary)),
+      0 0 40px hsl(var(--primary));
+  }
+
+  .btn-holographic {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.2) 0%,
+      hsl(var(--secondary)) 50%,
+      hsl(var(--accent) / 0.2) 100%
+    );
+    border: 1px solid hsl(var(--primary) / 0.5);
+  }
+
+  .btn-holographic:hover {
+    box-shadow:
+      0 0 15px hsl(var(--primary) / 0.5),
+      0 0 30px hsl(var(--primary) / 0.3);
+    border-color: hsl(var(--primary));
+  }
+
+  .input-holographic {
+    @apply transition-all duration-300;
+    background: hsl(var(--input));
+    border: 1px solid hsl(var(--primary) / 0.3);
+  }
+
+  .input-holographic:focus {
+    border-color: hsl(var(--primary));
+    box-shadow:
+      0 0 10px hsl(var(--primary) / 0.3),
+      inset 0 0 10px hsl(var(--primary) / 0.1);
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--primary) / 0.5), 0 0 10px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 15px hsl(var(--primary) / 0.8), 0 0 25px hsl(var(--primary) / 0.5);
+    }
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .status-online {
+    @apply w-2 h-2 rounded-full;
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+  }
+
+  .status-offline {
+    @apply w-2 h-2 rounded-full;
+    background: #ff4444;
+    box-shadow: 0 0 8px #ff4444;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
